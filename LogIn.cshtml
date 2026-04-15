@@ -1,0 +1,102 @@
+@page
+@model LoginModel
+@{
+    Layout = null;
+    ViewData["Title"] = "LogIn";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="~/css/LogIn.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    
+    @* LOCAL SweetAlert2 *@
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="login-container">
+
+            <div class="glass-panel logo-side">
+                <img src="~/lib/logo-philplans.png" alt="PhilPlans Logo" class="logo-img" />
+            </div>
+
+            <div class="glass-panel form-side">
+                <h2 class="login-header typing-effect">LOG IN</h2>
+
+                <form method="post">
+                    @* Username Field *@
+                    <div class="input-group">
+                        <label>Username:</label>
+                        <div class="input-wrapper">
+                            <img src="~/lib/person-fill.svg" class="field-icon" width="16" height="16" />
+                            <input asp-for="Input.Username" class="form-control" placeholder="Enter username" autocomplete="off" />
+                        </div>
+                    </div>
+
+                    @* Password Field *@
+                    <div class="input-group">
+                        <label>Password:</label>
+                        <div class="input-wrapper">
+                            <img src="~/lib/lock-fill.svg" class="field-icon" width="16" height="16" />
+                            <input asp-for="Input.Password"
+                                   type="password"
+                                   class="password-input form-control"
+                                   placeholder="Enter password"
+                                   id="passwordField" />
+
+                            <button type="button" class="toggle-btn" onclick="togglePassword()">
+                                <img src="~/lib/eye-fill.svg" id="eyeIcon" width="16" height="16" />
+                            </button>
+                        </div>
+
+                        <span asp-validation-for="Input.Password" class="text-danger d-block text-center mt-2" style="font-size: 0.75rem; font-weight: 500;"></span>
+                    </div>
+
+                    <button type="submit" class="login-btn">Log In</button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="login-footer">
+            <p>Copyright 2026 PhilPlans Head Office. All rights reserved.</p>
+            <p>Privacy Policy | Terms of Use | About Us</p>
+        </footer>
+    </div>
+
+    @* ACCOUNT LOCKED POPUP *@
+    @if (Model.IsAccountLocked)
+    {
+        <script>
+                // SweetAlert using the local script loaded in <head>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Account Locked',
+                    text: 'Your account is locked due to multiple failed attempts. Please contact support@philplans.com.ph.',
+                    confirmButtonColor: '#003399',
+                    allowOutsideClick: false
+                });
+        </script>
+    }
+
+    <script>
+            function togglePassword() {
+                var passwordField = document.getElementById("passwordField");
+                var eyeIcon = document.getElementById("eyeIcon");
+
+                const eyeOpen = "/lib/eye-fill.svg";
+                const eyeSlash = "/lib/eye-slash-fill.svg";
+
+                if (passwordField.type === "password") {
+                    passwordField.type = "text";
+                    eyeIcon.src = eyeSlash;
+                } else {
+                    passwordField.type = "password";
+                    eyeIcon.src = eyeOpen;
+                }
+            }
+    </script>
+</body>
+</html>
